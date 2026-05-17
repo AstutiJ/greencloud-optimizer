@@ -14,7 +14,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# ── Custom theme overrides ──────────────────────────────────────────────────
+# ── Custom theme overrides ───────────────────────
 st.markdown("""
 <style>
 [data-testid="stMetricValue"] { font-size: 1.6rem; font-weight: 600; }
@@ -23,7 +23,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ── Sidebar ─────────────────────────────────────────────────────────────────
+# ── Sidebar ────────────────────────
 with st.sidebar:
     st.title("🌱 GreenCloud")
     st.caption("Cloud Cost & Carbon Optimizer")
@@ -49,7 +49,7 @@ with st.sidebar:
     st.caption("Made with Python · Scikit-learn · Streamlit")
 
 
-# ── Pipeline ─────────────────────────────────────────────────────────────────
+# ── Pipeline ────────────────────────────────────────────
 with st.spinner("Analyzing resources…"):
     df = calculate_waste(raw_df)
     model, scaler = get_or_train(df)

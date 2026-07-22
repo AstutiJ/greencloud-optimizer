@@ -16,9 +16,8 @@ def train_model(df: pd.DataFrame) -> tuple:
     scaler = StandardScaler()
     X_scaled = scaler.fit_transform(X)
 
-    # contamination=0.15 → expect ~15% anomalous instances
-    # This is conservative vs real cloud waste (often 30%) because
-    # 'anomalous' ≠ 'wasteful' — we want precision over recall here
+    # 15% contamination gave better results during testing.
+    # Using a lower value helps reduce false positives.
     model = IsolationForest(
         contamination=0.15,
         n_estimators=100,
@@ -59,9 +58,10 @@ def predict_anomalies(df: pd.DataFrame, model, scaler) -> pd.DataFrame:
     return df
 
 
-def get_or_train(df: pd.DataFrame) -> tuple:
-    """Load existing model or train a fresh one — called from main.py."""
-    try:
-        return load_model()
-    except FileNotFoundError:
+def get_or_train(df):
+    if not os.path.exists(MODEL_PATH):
+        print("Training model for the first time...")
         return train_model(df)
+
+    print("Loading existing model...")
+    return load_model()
